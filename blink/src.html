@@ -119,7 +119,9 @@ a{color:inherit}button{font:inherit;cursor:pointer}
 
 /* vídeo */
 .vid{position:relative;border-radius:26px;overflow:hidden;background:#0f0306;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 30px 60px -36px #000}
-.vid video{width:100%;aspect-ratio:540/1170;max-height:560px;object-fit:cover;object-position:top}
+.vid video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}
+.vid .somb{position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;border:0;background:linear-gradient(135deg,#e0457f,#8e1248);color:#fff;font:700 13px var(--sans);cursor:pointer}
+.vid .somb[aria-pressed=true]{background:rgba(0,0,0,.6)}.vid .somb svg{width:15px;height:15px}.vid .somb .off{display:none}.vid .somb[aria-pressed=false] .on{display:none}.vid .somb[aria-pressed=false] .off{display:inline}
 .vid .cap{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:rgba(20,2,9,.72);backdrop-filter:blur(10px)}
 .vid .cap b{font:700 15px var(--serif)}.vid .cap small{display:block;font-size:12px;color:rgba(255,255,255,.7)}
 
@@ -229,7 +231,7 @@ footer img{height:30px;width:auto;margin:0 auto 8px}
   <nav class="links rv" aria-label="Links">
     <a class="lk hot" href="https://claude.ai/artifact/TSmohMUxJzwYL73WdZu66K?plano=anual"><span class="ic"><svg><use href="#i-crown"/></svg></span><span><b>Assinar o AZOVAH</b><small>Todos os módulos a partir de R$ 62/mês</small></span><span class="pill">37% OFF</span><span class="go"><svg><use href="#i-arrow"/></svg></span></a>
     <a class="lk" href="https://azovah.com/lp"><span class="ic"><svg><use href="#i-web"/></svg></span><span><b>Conhecer o sistema</b><small>Os 17 módulos, gráficos e planos</small></span><span class="go"><svg><use href="#i-arrow"/></svg></span></a>
-    <a class="lk" href="#video"><span class="ic"><svg><use href="#i-play"/></svg></span><span><b>Ver o AZOVAH por dentro</b><small>Tour em vídeo de 19 telas</small></span><span class="go"><svg><use href="#i-arrow"/></svg></span></a>
+    <a class="lk" href="#video"><span class="ic"><svg><use href="#i-play"/></svg></span><span><b>Ver o AZOVAH por dentro</b><small>Vídeo de 1 minuto</small></span><span class="go"><svg><use href="#i-arrow"/></svg></span></a>
     <a class="lk" href="https://wa.me/5543988044680?text=Ol%C3%A1%21%20Quero%20agendar%20um%20atendimento%20com%20numer%C3%B3logo%20AZOVAH."><span class="ic"><svg><use href="#i-user"/></svg></span><span><b>Atendimento com numerólogo</b><small>Mapa completo, sessão ou acompanhamento anual</small></span><span class="go"><svg><use href="#i-arrow"/></svg></span></a>
     <a class="lk" href="https://wa.me/5543988044680?text=Ol%C3%A1%21%20Sou%20numer%C3%B3logo%28a%29%20e%20quero%20saber%20da%20licen%C3%A7a%20profissional%20do%20AZOVAH."><span class="ic"><svg><use href="#i-case"/></svg></span><span><b>Licença profissional</b><small>Consultório completo para numerólogos</small></span><span class="go"><svg><use href="#i-arrow"/></svg></span></a>
     <a class="lk" href="https://azovah.com/sistema"><span class="ic"><svg><use href="#i-key"/></svg></span><span><b>Já sou assinante</b><small>Entrar no sistema</small></span><span class="go"><svg><use href="#i-arrow"/></svg></span></a>
@@ -262,8 +264,9 @@ footer img{height:30px;width:auto;margin:0 auto 8px}
   </section>
 
   <section class="vid rv" id="video">
-    <video id="v" src="assets/tour5_m.mp4" poster="assets/poster5_m.jpg" muted loop playsinline preload="none" aria-label="Tour do AZOVAH no celular"></video>
-    <div class="cap"><span><b>O AZOVAH no celular</b><small>Central, Mentor, triângulo, Matriz e mais</small></span><a class="btn" style="min-height:42px;padding:0 14px;font-size:14px" href="https://azovah.com/lp#tour">Ver tudo</a></div>
+    <video id="v" src="assets/azovah_video1.mp4" poster="assets/azovah_video1.jpg" muted loop playsinline preload="none" aria-label="Vídeo do AZOVAH"></video>
+    <button class="somb" id="somV" type="button" aria-pressed="false" aria-label="Ativar som do vídeo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="off" d="M16 9l6 6M22 9l-6 6"/></svg><span>Ouvir com som</span></button>
+    <div class="cap"><span><b>O AZOVAH em 1 minuto</b><small>O que ele faz e como funciona</small></span><a class="btn" style="min-height:42px;padding:0 14px;font-size:14px" href="https://azovah.com/lp#tour">Ver tudo</a></div>
   </section>
 
   <section class="card rv">
@@ -330,6 +333,7 @@ $('#faq').innerHTML=FAQ.map(q=>`<div class="qa"><button aria-expanded="false">${
 $$('.qa button').forEach(b=>b.onclick=()=>{const q=b.parentElement,o=q.classList.toggle('open');b.setAttribute('aria-expanded',o)});
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.08});$$('.rv').forEach(el=>io.observe(el));
 const v=$('#v'),vo=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.3});vo.observe(v);
+{const b=$('#somV');b.onclick=()=>{const on=v.muted;v.muted=!on;if(on&&v.paused)v.play().catch(()=>{});b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'Som ativado':'Ouvir com som';b.setAttribute('aria-label',on?'Desativar som do vídeo':'Ativar som do vídeo')}}
 }
 </script>
 </body>
