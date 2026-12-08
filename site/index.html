@@ -765,7 +765,7 @@ footer::before{content:"";position:absolute;inset:0;z-index:-1;background:linear
         <span class="save" id="pSave">Economize R$ 432,00 por ano</span>
         <a class="btn light mag" id="pGo" href="https://claude.ai/artifact/TSmohMUxJzwYL73WdZu66K?plano=anual">Assinar plano anual<svg><use href="#i-arrow"/></svg></a>
         <div class="guar"><svg><use href="#i-shield"/></svg><span><b>7 dias para desistir.</b> Comprou pela internet, pode se arrepender em até 7 dias e receber o valor de volta (Código de Defesa do Consumidor).</span></div>
-        <div class="pays"><span>Pix</span><span>Cartão de crédito</span><span id="pBol">Boleto</span><span>Ambiente seguro</span></div>
+        <div class="pays"><span>Cartão de crédito</span><span id="pBol">Boleto</span><span>Ambiente seguro</span></div>
       </div>
       <div class="incl rv">
         <h4>Todos os planos incluem</h4>
@@ -1000,7 +1000,7 @@ const depH=DEP.map((d,i)=>`<article class="msg"><header><span class="av" style="
 $('#dep').innerHTML=depH+depH.replace(/<article/g,'<article aria-hidden="true"');
 
 /* ---------- planos ---------- */
-const PL={mensal:{nm:'Plano mensal',v:98,per:'Cobrado todo mês · cartão de crédito',save:'Cancele quando quiser',tag:'MAIS FLEXÍVEL',bol:false},semestral:{nm:'Plano semestral',v:80,per:'R$ 480,00 a cada 6 meses · cartão de crédito',save:'Economize R$ 108,00 no semestre',tag:'18% OFF',bol:true},anual:{nm:'Plano anual',v:62,per:'R$ 744,00 por ano · cartão de crédito',save:'Economize R$ 432,00 por ano',tag:'MELHOR VALOR · 37% OFF',bol:true}};
+const PL={mensal:{nm:'Plano mensal',v:98,per:'Cobrado todo mês · cartão de crédito',save:'Cancele quando quiser',tag:'MAIS FLEXÍVEL',bol:false},semestral:{nm:'Plano semestral',v:80,per:'R$ 480,00 a cada 6 meses · cartão de crédito',save:'Economize R$ 108,00 no semestre',tag:'18% OFF',bol:false},anual:{nm:'Plano anual',v:62,per:'R$ 744,00 por ano · cartão de crédito',save:'Economize R$ 432,00 por ano',tag:'MELHOR VALOR · 37% OFF',bol:false}};
 function pickPlan(k,anim){const p=PL[k];$$('#tgl button').forEach(b=>b.classList.toggle('on',b.dataset.p===k));const on=$(`#tgl button[data-p="${k}"]`),bg=$('#tglbg');bg.style.left=on.offsetLeft+'px';bg.style.width=on.offsetWidth+'px';
   $('#pNm').textContent=p.nm;$('#pPer').textContent=p.per;$('#pSave').textContent=p.save;$('#pTag').textContent=p.tag;$('#pBol').style.display=p.bol?'':'none';
   $('#pGo').href='https://claude.ai/artifact/TSmohMUxJzwYL73WdZu66K?plano='+k;$('#pGo').firstChild.textContent='Assinar '+p.nm.toLowerCase();
